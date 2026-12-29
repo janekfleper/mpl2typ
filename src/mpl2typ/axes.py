@@ -48,9 +48,11 @@ header = """
   let xshift = 50% - (xlim.at(0) + xlim.at(1)) / 2 * xscale
   let yshift = 50% - (ylim.at(0) + ylim.at(1)) / 2 * yscale
 
-  let transform(point) = {
+  let transform(point, relative-x: false, relative-y: false) = {
     let (x, y) = point
-    return (x * xscale + xshift, 100% - (y * yscale + yshift))
+    let xpos = if relative-x { x * 100% } else { x * xscale + xshift }
+    let ypos = if relative-y { y * 100% } else { y * yscale + yshift }
+    return (xpos, 100% - ypos)
   }
 
   let compute-scale(size) = calc.sqrt(size) * dpi / 72
@@ -563,6 +565,14 @@ class AxesBase:
             elif execution is not None:
                 rendered.append(execution.render())
         return rendered
+
+    def data_transform(self, transform: matplotlib.transforms.Transform) -> str:
+        """Keep the axes fraction of a blended line or span independent of data limits."""
+        if transform is self.ax.get_xaxis_transform():
+            return "transform.with(relative-y: true)"
+        if transform is self.ax.get_yaxis_transform():
+            return "transform.with(relative-x: true)"
+        return "transform"
 
     def transform_point(
         self,
