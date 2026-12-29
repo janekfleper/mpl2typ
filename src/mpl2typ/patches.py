@@ -56,7 +56,7 @@ class Rectangle(Patch):
                 p1=points[1],
                 fill=self.fill,
                 stroke=self.stroke,
-                transform="transform",
+                transform=self.axes.data_transform(self.patch.get_data_transform()),
             ),
         )
 

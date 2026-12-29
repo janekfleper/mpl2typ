@@ -133,7 +133,7 @@ class Line2D(Drawable):
                     data=f'data.at("{self.name}")',
                     stroke=f"stroke-{self.name}",
                     marker=f"marker-{self.name}",
-                    transform="transform",
+                    transform=self.axes.data_transform(self.line.get_transform()),
                 ),
             ),
         )

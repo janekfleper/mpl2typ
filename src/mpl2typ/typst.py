@@ -5,7 +5,7 @@ from typing import Any
 import numpy as np
 import numpy.typing as npt
 import matplotlib.lines
-from matplotlib.colors import get_named_colors_mapping
+from matplotlib.colors import get_named_colors_mapping, to_rgba
 
 from pypst import (
     Binding,
@@ -62,6 +62,10 @@ def color_from_mpl(
 
     if isinstance(color, str) and color in MPL_COLORS.keys():
         color = MPL_COLORS[color]
+
+    # Axis lines default to a color cycle reference such as "C0".
+    if isinstance(color, str) and color.startswith("C") and color[1:].isdigit():
+        color = to_rgba(color)
 
     if isinstance(color, str):
         if alpha is not None and isinstance(alpha, float):
